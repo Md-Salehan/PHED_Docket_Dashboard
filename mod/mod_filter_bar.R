@@ -1,11 +1,13 @@
 # --- mod/mod_filter_bar.R ---
+library(lubridate) # Ensure lubridate is loaded for %m-%
 
 filterBarUI <- function(id) {
   ns <- NS(id)
   bs4Card(
     title = "Global Filters", status = "primary", solidHeader = TRUE, width = 12, collapsible = TRUE,
     fluidRow(
-      column(3, dateInput(ns("date_from"), "Date From", value = Sys.Date() - 30)),
+      # Set default to 6 months ago
+      column(3, dateInput(ns("date_from"), "Date From", value = Sys.Date() %m-% months(6))),
       column(3, dateInput(ns("date_to"), "Date To", value = Sys.Date())),
       column(3, selectInput(ns("fy"), "FY", choices = c("2023-24", "2024-25"))),
       column(3, 
@@ -22,7 +24,8 @@ filterBarServer <- function(id) {
     
     # Reset logic
     observeEvent(input$reset, {
-      updateDateInput(session, "date_from", value = Sys.Date() - 120)
+      # Reset back to 6 months ago
+      updateDateInput(session, "date_from", value = Sys.Date() %m-% months(6))
       updateDateInput(session, "date_to", value = Sys.Date())
     })
     

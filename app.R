@@ -3,14 +3,17 @@
 # 1. Load Core Settings & Libraries
 source("global.R")
 
-# 2. Load All Queries
+# 2. Load Helpers & Utilities
+source("R/helpers.R") 
+
+# 3. Load All Queries
 source("queries/common_queries.R")
 source("queries/tab1_queries.R")
 # source("queries/tab2_queries.R")
 # source("queries/tab3_queries.R")
 # source("queries/tab4_queries.R")
 
-# 3. Load Modules (UI & Server)
+# 4. Load Modules (UI & Server)
 source("mod/mod_filter_bar.R")
 source("mod/mod_tab1_overview.R")
 # source("mod/mod_tab2_user.R")
@@ -44,6 +47,9 @@ server <- function(input, output, session) {
   # Establish ONE database connection for the whole app
   con <- get_db_connection()
   onStop(function() dbDisconnect(con))
+
+  df <- get_test_data(con)
+  # print(df)
   
   # Initialize Tab Modules
   tab1Server("tab1", con)
